@@ -1,0 +1,146 @@
+#home-card-module {
+    background-color: #ECF4F9;
+    padding: 64px 0;
+
+    --hcm-icon-size: 76px;
+    --hcm-icon-gap: 16px;      /* icon -> text */
+    --hcm-card-gap: 96px;      /* space between cards */
+    --hcm-line-gap: 6px;      /* space between line ends and icons */
+    --hcm-line-width: 3px;
+    --hcm-line-color: #4D00B2;
+    --hcm-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    @media (min-width: 1200px) {
+        .container {
+            max-width: 1160px !important;
+            padding-left: 0px !important;
+            padding-right: 0px !important;
+        }
+    }
+
+    h2 {
+        font-family: "Alexandria";
+        font-size: 36px;
+        line-height: 40px;
+        font-weight: 900;
+        margin-bottom: 8px;
+        color: #4D00B2;
+    }
+    p {
+        font-size: 18px;
+        line-height: 24px;
+        margin-bottom: 24px;
+        strong {
+            font-family: "Inter";
+            font-weight: 700;
+            &.brand {
+                color: #4D00B2;
+            }
+        }
+    }
+    p.home-cards-footnote {
+        margin-bottom: 0px;
+        font-size: 14px;
+        line-height: 18px;
+    }
+    a.text-link {
+        font-size: 18px;
+    }
+
+    .h-card {
+        position: relative;
+        padding-left: calc(var(--hcm-icon-size) + var(--hcm-icon-gap));
+        margin-bottom: 96px;
+        &:last-child {
+            margin-bottom: 36px;
+        }
+    }
+    .h-card-icon {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: var(--hcm-icon-size);
+        height: var(--hcm-icon-size);
+    }
+    .h-card-line {
+        position: absolute;
+        left: calc((var(--hcm-icon-size) - var(--hcm-line-width)) / 2);
+        top: calc(var(--hcm-icon-size) + var(--hcm-line-gap));
+        bottom: calc((var(--hcm-card-gap) - var(--hcm-line-gap)) * -1);
+        width: var(--hcm-line-width);
+        background: var(--hcm-line-color);
+        transform-origin: top center;
+        border-radius: 2px;
+    }
+}
+
+/* ---------- Animation states (only once JS has run) ---------- */
+
+/* State 0: cards hidden 42px below their final position, lines hidden */
+#home-card-module.hcm-animate .h-card {
+    opacity: 0;
+    transform: translateY(42px);
+    transition:
+        opacity 700ms var(--hcm-ease),
+        transform 700ms var(--hcm-ease);
+    will-change: opacity, transform;
+}
+
+#home-card-module.hcm-animate .h-card-line {
+    opacity: 0;
+    transform: scaleY(0);
+    transition: transform 800ms var(--hcm-ease);
+}
+
+#home-card-module.hcm-no-transition .h-card,
+#home-card-module.hcm-no-transition .h-card-line {
+    transition: none !important;
+}
+
+/* States 1, 2, 4: card fades 0 -> 1 and moves up 42px */
+#home-card-module.hcm-animate .h-card.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* State 3: line draws from one icon down to the next */
+#home-card-module.hcm-animate .h-card-line.is-drawn {
+    opacity: 1;
+    transform: scaleY(1);
+}
+
+/* Reduced motion: final state, no reveal or line draw */
+@media (prefers-reduced-motion: reduce) {
+    #home-card-module.hcm-animate .h-card,
+    #home-card-module.hcm-animate .h-card-line {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 767.98px) {
+    #home-card-module {
+        padding: 48px 0;
+        .h-card {
+            padding-left: 0px;
+            margin-bottom: 64px;
+            &:last-child {
+                margin-bottom: 64px;
+            }
+        }
+        .h-card-icon {
+            position: static;
+            margin-bottom: 16px;
+        }
+        .h-card-line {
+            display: none;
+        }
+
+        h2 {
+            font-size: 28px;
+            line-height: 32px;
+        }
+    }
+}

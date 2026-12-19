@@ -5,21 +5,61 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Homepage Animation</title>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <link rel="stylesheet" href="../../css/main.css">
+    
     <script src="../../js/bootstrap.bundle.min.js"></script>
     <link rel="stylesheet" href="../../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../../css/main.css">
 </head>
 <body>
+    <section style="height: 1000px;"></section>
     <section id="home-card-module">
         <div class="container">
             <div class="home-cards-list">
                 <div class="h-card">
-                    //lets use h3, p, ul li, i'll add css for these(from figma)
-                    //add class cta-link for anchor tag. No need to style.
+                    <div class="h-card-icon">
+                        <img class="img-fluid" src="images/Proven_Results%201.svg" alt="" aria-hidden="true">
+                    </div>
+                    <span class="h-card-line" aria-hidden="true"></span>
+                    <div class="h-card-content">
+                        <h2>Proven Results</h2>
+                        <p>Many adults taking <strong class="brand">POVOFORTAY</strong> saw an improvement in their <strong>HS nodules and abscesses</strong> at 12 weeks.</p>
+                        <ul>
+                            <li>Significantly more adults taking POVOFORTAY achieved at least a <strong>50% reduction in the number of nodules and abscesses</strong> compared with adults taking placebo: about 4 in 10 versus about 3 in 10*</li>
+                        </ul>
+                        <a href="#" class="text-link">Get a closer look at the results &rarr;</a>
+                    </div>
                 </div>
-                //spacing between the cards are 96px
+
+                <div class="h-card">
+                    <div class="h-card-icon">
+                        <img class="img-fluid" src="images/Pill_Icon.svg" alt="" aria-hidden="true">
+                    </div>
+                    <span class="h-card-line" aria-hidden="true"></span>
+                    <div class="h-card-content">
+                        <h2>A daily pill</h2>
+                        <p>When you're ready to explore your options, <strong class="brand">POVOFORTAY</strong> is a <strong>different way to treat HS</strong>. It's a pill taken just once a day&mdash;with no injections.</p>
+                        <a href="#" class="text-link">Learn about dosing &rarr;</a>
+                    </div>
+                </div>
+
+                <div class="h-card">
+                    <div class="h-card-icon">
+                        <img class="img-fluid" src="images/BRANDED%20Icon_v3-05.svg" alt="" aria-hidden="true">
+                    </div>
+                    <div class="h-card-content">
+                        <h2>Works differently</h2>
+                        <p><strong class="brand">POVOFORTAY</strong> is a different approach for HS, targeting inflammation signals from multiple sources.</p>
+                        <a href="#" class="text-link">See how POVOFORTAY works &rarr;</a>
+                    </div>
+                </div>
+
             </div>
+
+            <p class="home-cards-footnote">*Based on 2 studies, ~40% of people taking POVOFORTAY (in 45 mg or 75 mg doses) saw at least a 50% improvement compared with ~30% taking placebo. Results also required no increase in abscesses or draining tunnels.</p>
         </div>
     </section>
+    <section style="height: 1000px;"></section>
+
+    <script src="../../js/animations/home-card-animation.js"></script>
 </body>
 </html>

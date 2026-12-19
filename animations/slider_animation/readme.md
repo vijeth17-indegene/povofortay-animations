@@ -1,0 +1,1 @@
+https://www.pyrukynd.com/about-pyrukynd/how-pyrukynd-works/
