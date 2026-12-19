@@ -1,0 +1,255 @@
+@font-face {
+  font-family: "Alexandria";
+  src: url("../fonts/Alexandria/Alexandria-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Alexandria";
+  src: url("../fonts/Alexandria/Alexandria-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Alexandria";
+  src: url("../fonts/Alexandria/Alexandria-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Alexandria";
+  src: url("../fonts/Alexandria/Alexandria-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Alexandria";
+  src: url("../fonts/Alexandria/Alexandria-ExtraBold.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Alexandria";
+  src: url("../fonts/Alexandria/Alexandria-Black.ttf") format("truetype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/Inter/Inter_18pt-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/Inter/Inter_18pt-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/Inter/Inter_18pt-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Kalam";
+  src: url("../fonts/Kalam/Kalam-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Kalam";
+  src: url("../fonts/Kalam/Kalam-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Winning Hand";
+  src: url("../fonts/Winning_Hand_20261201.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+.field--type-image img,
+.field--name-field-user-picture img {
+  margin: unset;
+}
+
+article.node header {
+  display: none;
+}
+article.node .node__content {
+  margin-top: 0px !important;
+}
+
+.paragraph--view-mode--default.row {
+  --bs-gutter-x: 0rem;
+}
+
+.node .field--type-image {
+  float: unset;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+script ~ img {
+  display: none;
+}
+
+@media only screen and (max-width: 512px) {
+  .g-recaptcha {
+    transform: scale(0.9);
+    transform-origin: 0 0;
+  }
+}
+#onetrust-consent-sdk .custom-persistent-icon,
+#ot-sdk-btn-floating.ot-floating-button {
+  display: none !important;
+}
+
+.desktop-img, .mobile-img {
+  width: 100%;
+}
+
+.mobile-img {
+  display: none;
+}
+
+@media (max-width: 991.99px) {
+  .desktop-img {
+    display: none;
+  }
+  .mobile-img {
+    display: block;
+  }
+}
+.container {
+  padding-left: 36px !important;
+  padding-right: 36px !important;
+  max-width: 100% !important;
+}
+
+@media (max-width: 991.99px) {
+  .container {
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+  }
+}
+a.primary-button,
+a.pi-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  height: 56px;
+  padding-left: 36px;
+  padding-right: 36px;
+  background: #4D00B2;
+  border-radius: 8px;
+  text-decoration: none;
+  font-family: "Alexandria";
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 24px;
+  color: #FFFFFF;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  a.primary-button:hover,
+  a.pi-btn:hover {
+    background: #FFFFFF;
+    border: 2px solid #4D00B2;
+    padding-left: 34px;
+    padding-right: 34px;
+    color: #4D00B2;
+  }
+}
+a.primary-button:focus-visible,
+a.pi-btn:focus-visible {
+  background: #FFFFFF;
+  border: 2px solid #4D00B2;
+  padding-left: 34px;
+  padding-right: 34px;
+  color: #4D00B2;
+}
+
+a.text-link {
+  font-size: 16px;
+  line-height: 22px;
+  font-family: "Inter";
+  font-weight: 700;
+  text-decoration: underline;
+  color: #4D00B2;
+  text-underline-offset: 2px;
+}
+a.text-link:hover {
+  font-weight: 700;
+}
+a.text-link:focus-visible {
+  outline: 2px dashed #4D00B2;
+  outline-offset: 2px;
+}
+
+a.tel-link {
+  font-size: 16px;
+  line-height: 22px;
+  font-family: "Inter";
+  font-weight: 700;
+  text-decoration: none;
+  color: #000000;
+  white-space: nowrap;
+}
+@media (min-width: 992px) and (hover: hover) and (pointer: fine) {
+  a.tel-link {
+    pointer-events: none;
+  }
+  a.tel-link:focus, a.tel-link:focus-visible {
+    outline: none;
+  }
+}
+
+p {
+  font-family: "Inter";
+  font-weight: 400;
+  color: #000000;
+}
+
+#footer-notes .fortay-note p {
+  font-size: 14px;
+  line-height: 18px;
+  margin-bottom: 16px;
+}
+#footer-notes .fortay-note p:last-of-type {
+  margin-bottom: 0px;
+}
+@media (min-width: 768px) {
+  #footer-notes {
+    padding: 24px 12px;
+  }
+}
+@media (max-width: 767.99px) {
+  #footer-notes {
+    padding: 36px 0;
+  }
+}
+@media (min-width: 1440px) {
+  #footer-notes .container {
+    max-width: 1368px !important;
+    padding-left: 0px !important;
+    padding-right: 0px !important;
+  }
+}
