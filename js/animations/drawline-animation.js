@@ -1,7 +1,7 @@
 /* ==========================================================================
    Drawn line animation
    Runs only for #drawline-animation. The line is built from the callout
-   box to the pill on every resize, so it points at the pill on every
+   box to the pill on every resize (Figma SVG, scaled), so it points at the pill on every
    screen size. Plays once; scrolling back up does not reverse it.
    ========================================================================== */
 (function ($) {
@@ -17,11 +17,8 @@
         var $img = $module.find('.drawline-media img');
         var $box = $module.find('.drawline-callout');
         var $line = $module.find('.drawline-line');
-        var $svg = $line.find('svg');
-        var $path = $line.find('path');
 
         var LINE_DELAY = 926.25;   // State 2 starts after this (ms)
-        var PAD = 4;               // room around the line for the stroke width
 
         var mobileMq = window.matchMedia('(max-width: 767.98px)');
 
@@ -62,13 +59,11 @@
             };
         }
 
-        function cubicPoint(p0, p1, p2, p3, t) {
-            var u = 1 - t;
-            return {
-                x: u * u * u * p0.x + 3 * u * u * t * p1.x + 3 * u * t * t * p2.x + t * t * t * p3.x,
-                y: u * u * u * p0.y + 3 * u * u * t * p1.y + 3 * u * t * t * p2.y + t * t * t * p3.y
-            };
-        }
+        // Figma SVGs: viewBox size, and where the line starts (box) and ends (pill)
+        var SVG = {
+            desktop: { w: 395, h: 43,  start: { x: 1.5, y: 1.5 },     end: { x: 393.5, y: 21.2529 } },
+            mobile:  { w: 32,  h: 173, start: { x: 17.5545, y: 1.5 }, end: { x: 1.5, y: 171.278 } }
+        };
 
         function buildLine() {
             var isMobile = mobileMq.matches;
@@ -81,52 +76,26 @@
             var bw = box.offsetWidth;
             var bh = box.offsetHeight;
 
-            var pill = isMobile ? PILL.mobile : PILL.desktop;
-            var end = imagePointToSection(pill.x, pill.y);
-            var start, c1, c2, d;
+            var svg = isMobile ? SVG.mobile : SVG.desktop;
+            var pill = imagePointToSection.apply(null, isMobile ?
+                [PILL.mobile.x, PILL.mobile.y] : [PILL.desktop.x, PILL.desktop.y]);
 
-            if (isMobile) {
-                // From the bottom of the box, bowing right, down to the pill
-                start = { x: bx + bw / 2, y: by + bh };
-                d = Math.abs(end.y - start.y);
-                c1 = { x: start.x + d * 0.18, y: start.y + d * 0.35 };
-                c2 = { x: end.x + d * 0.1, y: end.y - d * 0.35 };
-            } else {
-                // From the right side of the box, dipping down, across to the pill
-                start = { x: bx + bw, y: by + bh / 2 };
-                d = Math.abs(end.x - start.x);
-                c1 = { x: start.x + d * 0.4, y: start.y + d * 0.15 };
-                c2 = { x: end.x - d * 0.3, y: end.y + d * 0.04 };
-            }
+            // Scale the SVG evenly (keeps the Figma curve shape) so that it spans
+            // from the box to the pill: horizontally on desktop, vertically on mobile
+            var scale = isMobile ?
+                (pill.y - (by + bh)) / (svg.end.y - svg.start.y) :
+                (pill.x - (bx + bw)) / (svg.end.x - svg.start.x);
+            scale = Math.max(scale, 0.05);
 
-            // Exact box around the curve, so the clip-path reveal covers only the line
-            var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-            for (var i = 0; i <= 40; i++) {
-                var p = cubicPoint(start, c1, c2, end, i / 40);
-                minX = Math.min(minX, p.x);
-                minY = Math.min(minY, p.y);
-                maxX = Math.max(maxX, p.x);
-                maxY = Math.max(maxY, p.y);
-            }
-            minX -= PAD;
-            minY -= PAD;
-            maxX += PAD;
-            maxY += PAD;
-
-            var w = Math.max(1, maxX - minX);
-            var h = Math.max(1, maxY - minY);
-
-            function local(pt) {
-                return (pt.x - minX).toFixed(2) + ' ' + (pt.y - minY).toFixed(2);
-            }
-
-            $line.css({ left: minX, top: minY, width: w, height: h });
-            $svg.attr({
-                width: w.toFixed(2),
-                height: h.toFixed(2),
-                viewBox: '0 0 ' + w.toFixed(2) + ' ' + h.toFixed(2)
+            // Pin the line's end on the pill
+            var w = svg.w * scale;
+            var h = svg.h * scale;
+            $line.css({
+                left: pill.x - svg.end.x * scale,
+                top: pill.y - svg.end.y * scale,
+                width: w,
+                height: h
             });
-            $path.attr('d', 'M' + local(start) + ' C' + local(c1) + ' ' + local(c2) + ' ' + local(end));
         }
 
         // Rebuild on resize (no re-animation, just new geometry)

@@ -1,13 +1,11 @@
 /* ==========================================================================
    Drawn line animation (#drawline-animation)
    Layout + animation states only. Typography for the callout <p> is left
-   to the Figma styles. The line is drawn by JS so that it always ends on
+   to the Figma styles. The Figma line SVG is placed by JS so that it always ends on
    the pill, whatever the screen size.
    ========================================================================== */
 
 #drawline-animation {
-    --dla-line-color: #fff;
-    --dla-line-width: 2.5px;
     --dla-box-ease: cubic-bezier(0.22, 1, 0.36, 1);
     --dla-box-duration: 1095.80625ms;
     --dla-line-ease: cubic-bezier(0.3, 0, 0.2, 1);
@@ -59,7 +57,9 @@
 }
 
 /* Line ------------------------------------------------------------------- */
-/* JS sets left/top/width/height to the line's own box */
+/* The Figma SVGs (images/drawline.svg, images/drawline-mobile.svg).
+   JS sets left/top/width/height so the line starts at the box and
+   ends on the pill. */
 #drawline-animation .drawline-line {
     position: absolute;
     z-index: 1;
@@ -70,18 +70,14 @@
     pointer-events: none;
 }
 
-#drawline-animation .drawline-line svg {
+#drawline-animation .drawline-line img {
     display: block;
     width: 100%;
     height: 100%;
-    overflow: visible;
 }
 
-#drawline-animation .drawline-line path {
-    fill: none;
-    stroke: var(--dla-line-color);
-    stroke-width: var(--dla-line-width);
-    stroke-linecap: round;
+#drawline-animation .drawline-line-mobile {
+    display: none !important;
 }
 
 /* Mobile ----------------------------------------------------------------- */
@@ -96,6 +92,14 @@
         width: 94.4%;      /* 354 / 375 */
         min-height: 23.6%; /* 113 / 478 */
         padding: 12px 16px;
+    }
+
+    #drawline-animation .drawline-line-desktop {
+        display: none !important;
+    }
+
+    #drawline-animation .drawline-line-mobile {
+        display: block !important;
     }
 }
 
