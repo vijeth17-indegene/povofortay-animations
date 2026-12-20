@@ -5,16 +5,51 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Slider Animation</title>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    
+
     <script src="../../js/bootstrap.bundle.min.js"></script>
     <link rel="stylesheet" href="../../css/bootstrap.min.css">
     <link rel="stylesheet" href="../../css/main.css">
+    <!-- <link rel="stylesheet" href="./slider.css"> -->
 </head>
 <body>
-    <section id="povofortay-slider">
-        <div class="container">
 
+    <section style="height: 1000px;"></section>
+    <section id="povofortay-slider">
+
+        <div class="pfs-header d-flex">
+            <img class="pfs-header-icon" src="images/BRANDED%20Icon_v3-05.svg" alt="" aria-hidden="true" class="img-fluid">
+            <h2>See how POVOFORTAY treats HS differently</h2>
         </div>
+
+        <div class="pfs-slider">
+            <div class="pfs-stage">
+                <!-- Before image -->
+                <picture class="pfs-img pfs-img-before">
+                    <source media="(max-width: 767px)" srcset="images/1.0_MOA_Slider_1_Mobile.webp">
+                    <img src="images/1.0_MOA_Slider_1_Desktop.webp" alt="">
+                </picture>
+
+                <!-- After image (revealed by a clipping mask) -->
+                <div class="pfs-after">
+                    <picture class="pfs-img pfs-img-after">
+                        <source media="(max-width: 767px)" srcset="images/1.0_MOA_Slider_2_Mobile.webp">
+                        <img src="images/1.0_MOA_Slider_2_Desktop.webp" alt="">
+                    </picture>
+                </div>
+            </div>
+
+            <!-- Slider handle -->
+            <button type="button" class="pfs-handle" aria-pressed="false" aria-label="Show how POVOFORTAY works">
+                <span class="pfs-line" aria-hidden="true"></span>
+                <span class="pfs-knob" aria-hidden="true">
+                    <img src="images/arrow.svg" alt="">
+                </span>
+            </button>
+        </div>
+
+        <p class="pfs-caption">Move the slider to see <strong>POVOFORTAY</strong> in action</p>
     </section>
+
+    <script src="../../js/animations/slider-animation.js"></script>
 </body>
 </html>

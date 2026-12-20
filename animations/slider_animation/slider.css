@@ -1,3 +1,185 @@
+/* ==========================================================================
+   Slider module (#povofortay-slider)
+   Before/after image reveal. Layout + slider states only; typography for
+   h2 / p is left to the Figma styles.
+   ========================================================================== */
+
 #povofortay-slider {
-    background: var( linear-gradient(0deg, #fff 0%,  #ECF4F9 100%));
+    --pfs-purple: #4D00B2;
+    --pfs-gap: 24px;           /* space between line and image edge */
+    --pfs-line-width: 6px;
+    --pfs-knob-size: 30px;
+    --pfs-radius: 16px;
+    --pfs-image-max: 1130px;
+    /* Room reserved on each side of the image so the line is never cut off */
+    --pfs-edge: calc(var(--pfs-gap) + var(--pfs-line-width));
+
+    background: linear-gradient(0deg, #fff 0%, #ECF4F9 100%);
+    padding: 64px 24px;        /* no .container: the section sets its own side space */
+}
+
+/* Header ------------------------------------------------------------------ */
+#povofortay-slider .pfs-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    margin-bottom: 48px;
+    text-align: center;
+}
+
+#povofortay-slider .pfs-header-icon {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+}
+
+#povofortay-slider .pfs-header h2 {
+    margin: 0;
+    color: var(--pfs-purple);
+}
+
+#povofortay-slider .pfs-header h2 strong {
+    font-weight: inherit;
+}
+
+/* Slider ------------------------------------------------------------------ */
+/* The slider reserves space for the line on both sides of the image,
+   so the handle stays visible at every screen width. */
+#povofortay-slider .pfs-slider {
+    position: relative;
+    max-width: calc(var(--pfs-image-max) + var(--pfs-edge) * 2);
+    margin: 0 auto;
+    padding: 0 var(--pfs-edge);
+}
+
+#povofortay-slider .pfs-stage {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--pfs-radius);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+#povofortay-slider .pfs-img,
+#povofortay-slider .pfs-img img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* After image sits on top, masked from the right.
+   The mask is two opposite translateX moves (wrapper left, image right),
+   so the reveal runs on the GPU with no repaints.
+   State 0: fully hidden. JS updates both transforms as the slider moves. */
+#povofortay-slider .pfs-after {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    transform: translateX(-100%);
+    will-change: transform;
+}
+
+#povofortay-slider .pfs-after .pfs-img {
+    transform: translateX(100%);
+    will-change: transform;
+}
+
+/* Handle: full-height button whose centre is the line.
+   State 0: line sits var(--pfs-gap) to the left of the image.
+   JS moves it with translateX. */
+#povofortay-slider .pfs-handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--pfs-edge);     /* x = 0 is the left edge of the image */
+    width: calc(var(--pfs-knob-size) + 8px);              /* tap target */
+    margin-left: calc((var(--pfs-knob-size) + 8px) / -2);  /* centre the button on its x position */
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    transform: translateX(calc(var(--pfs-gap) * -1 - var(--pfs-line-width) / 2));
+    will-change: transform;
+    -webkit-tap-highlight-color: transparent;
+}
+
+#povofortay-slider .pfs-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: var(--pfs-line-width);
+    margin-left: calc(var(--pfs-line-width) / -2);
+    background: var(--pfs-purple);
+}
+
+#povofortay-slider .pfs-knob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--pfs-knob-size);
+    height: var(--pfs-knob-size);
+    margin: calc(var(--pfs-knob-size) / -2) 0 0 calc(var(--pfs-knob-size) / -2);
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: var(--pfs-purple);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#povofortay-slider .pfs-knob img {
+    width: 55%;
+    height: auto;
+    /* transition: transform 300ms ease-in-out; */
+}
+
+/* After state: arrow points back to the left */
+#povofortay-slider .pfs-slider.is-after .pfs-knob img {
+    transform: rotate(180deg);
+}
+
+#povofortay-slider .pfs-handle:focus {
+    outline: none;
+}
+
+#povofortay-slider .pfs-handle:focus-visible .pfs-knob {
+    box-shadow: 0 0 0 3px #ECF4F9, 0 0 0 5px var(--pfs-purple);
+}
+
+/* Caption ----------------------------------------------------------------- */
+#povofortay-slider .pfs-caption {
+    max-width: calc(var(--pfs-image-max) + var(--pfs-edge) * 2);
+    margin: 16px auto 0;
+    padding: 0 var(--pfs-edge) 0 calc(var(--pfs-edge) + 12px);
+}
+
+#povofortay-slider .pfs-caption strong {
+    color: var(--pfs-purple);
+}
+
+/* Mobile ------------------------------------------------------------------ */
+@media (max-width: 767px) {
+    #povofortay-slider {
+        --pfs-gap: 7px;
+        --pfs-line-width: 4px;
+        --pfs-radius: 4.644px;
+        padding: 48px 24px;
+    }
+
+    #povofortay-slider .pfs-header {
+        flex-direction: column;
+        gap: 16px;
+        margin-bottom: 32px;
+    }
+
+    #povofortay-slider .pfs-header h2 {
+        text-align: left;
+    }
+
+    #povofortay-slider .pfs-caption {
+        padding-left: var(--pfs-edge);
+    }
 }

@@ -391,3 +391,165 @@ p {
     line-height: 32px;
   }
 }
+#povofortay-slider {
+  --pfs-indigo: #4D00B2;
+  --pfs-gap: 24px; /* space between line and image edge */
+  --pfs-line-width: 6px;
+  --pfs-knob-size: 34px;
+  --pfs-radius: 16px;
+  --pfs-image-max: 1130px;
+  /* Room reserved on each side of the image so the line is never cut off */
+  --pfs-edge: calc(var(--pfs-gap) + var(--pfs-line-width));
+  background: linear-gradient(0deg, #fff 0%, #ECF4F9 100%);
+  background: linear-gradient(0deg, #fff 0%, #ECF4F9 100%);
+  padding: 96px 24px; /* no .container: the section sets its own side space */
+}
+#povofortay-slider .pfs-header {
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 36px;
+}
+#povofortay-slider .pfs-header img {
+  width: 75px;
+  height: 75px;
+}
+#povofortay-slider .pfs-header h2 {
+  font-family: "Alexandria";
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 32px;
+  color: var(--pfs-indigo);
+  margin-bottom: 0px;
+}
+#povofortay-slider {
+  /* Slider ------------------------------------------------------------------ */
+  /* The slider reserves space for the line on both sides of the image,
+      so the handle stays visible at every screen width. */
+}
+#povofortay-slider .pfs-slider {
+  position: relative;
+  max-width: calc(var(--pfs-image-max) + var(--pfs-edge) * 2);
+  margin: 0 auto;
+  padding: 0 var(--pfs-edge);
+}
+#povofortay-slider .pfs-stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--pfs-radius);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+#povofortay-slider .pfs-img, #povofortay-slider .pfs-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#povofortay-slider {
+  /* After image sits on top, masked from the right.
+      The mask is two opposite translateX moves (wrapper left, image right),
+      so the reveal runs on the GPU with no repaints.
+      State 0: fully hidden. JS updates both transforms as the slider moves. */
+}
+#povofortay-slider .pfs-after {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transform: translateX(-100%);
+  will-change: transform;
+}
+#povofortay-slider .pfs-after .pfs-img {
+  transform: translateX(100%);
+  will-change: transform;
+}
+#povofortay-slider {
+  /* Handle: full-height button whose centre is the line.
+      State 0: line sits var(--pfs-gap) to the left of the image.
+      JS moves it with translateX. */
+}
+#povofortay-slider .pfs-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pfs-edge); /* x = 0 is the left edge of the image */
+  width: calc(var(--pfs-knob-size) + 8px); /* tap target */
+  margin-left: calc((var(--pfs-knob-size) + 8px) / -2); /* centre the button on its x position */
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform: translateX(calc(var(--pfs-gap) * -1 - var(--pfs-line-width) / 2));
+  will-change: transform;
+  -webkit-tap-highlight-color: transparent;
+}
+#povofortay-slider .pfs-handle:focus {
+  outline: none;
+}
+#povofortay-slider .pfs-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: var(--pfs-line-width);
+  background: var(--pfs-indigo);
+}
+#povofortay-slider .pfs-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--pfs-knob-size);
+  height: var(--pfs-knob-size);
+  margin: calc(var(--pfs-knob-size) / -2) 0 0 calc(var(--pfs-knob-size) / -2);
+  border: 2px solid #ECF4F9;
+  border-radius: 50%;
+  background: var(--pfs-indigo);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#povofortay-slider .pfs-knob img {
+  width: 55%;
+  height: auto;
+}
+#povofortay-slider .pfs-slider.is-after .pfs-knob img {
+  transform: rotate(180deg);
+}
+#povofortay-slider .pfs-handle:focus-visible .pfs-knob {
+  box-shadow: 0 0 0 3px #ECF4F9, 0 0 0 5px var(--pfs-indigo);
+}
+#povofortay-slider .pfs-caption {
+  max-width: calc(var(--pfs-image-max) + var(--pfs-edge) * 2);
+  margin: 16px auto 0;
+  padding: 0 var(--pfs-edge) 0 calc(var(--pfs-edge) + 12px);
+  font-size: 14px;
+  line-height: 18px;
+}
+#povofortay-slider .pfs-caption strong {
+  color: var(--pfs-indigo);
+  font-weight: 700;
+}
+@media (max-width: 767px) {
+  #povofortay-slider {
+    --pfs-gap: 5px;
+    --pfs-line-width: 4px;
+    --pfs-radius: 4.644px;
+    padding: 48px 24px;
+  }
+  #povofortay-slider .pfs-header {
+    flex-direction: column;
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+  #povofortay-slider .pfs-slider {
+    padding: 0px;
+  }
+  #povofortay-slider .pfs-handle {
+    margin-left: -30px;
+  }
+  #povofortay-slider .pfs-slider.is-after .pfs-handle {
+    margin-left: -34px;
+  }
+  #povofortay-slider .pfs-caption {
+    padding: 0px;
+  }
+}
