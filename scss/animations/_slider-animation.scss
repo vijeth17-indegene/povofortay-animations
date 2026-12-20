@@ -166,11 +166,17 @@
             padding: 0px;
         }
 
+        // .pfs-handle {
+        //     margin-left: -30px;
+        // }
+        // .pfs-slider.is-after .pfs-handle {
+        //     margin-left: -34px;
+        // }
+
         .pfs-handle {
-            margin-left: -30px;
-        }
-        .pfs-slider.is-after .pfs-handle {
-            margin-left: -34px;
+            left: 0;
+            width: var(--pfs-knob-size);
+            margin-left: calc(var(--pfs-knob-size) / -2);
         }
         .pfs-caption {
             padding: 0px;
