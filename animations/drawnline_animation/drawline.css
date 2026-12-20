@@ -1,0 +1,157 @@
+/* ==========================================================================
+   Drawn line animation (#drawline-animation)
+   Layout + animation states only. Typography for the callout <p> is left
+   to the Figma styles. The line is drawn by JS so that it always ends on
+   the pill, whatever the screen size.
+   ========================================================================== */
+
+#drawline-animation {
+    --dla-line-color: #fff;
+    --dla-line-width: 2.5px;
+    --dla-box-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --dla-box-duration: 1095.80625ms;
+    --dla-line-ease: cubic-bezier(0.3, 0, 0.2, 1);
+    --dla-line-duration: 961.875ms;
+
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1440 / 585;   /* desktop frame, so the image is never cropped */
+}
+
+/* Background image ------------------------------------------------------- */
+#drawline-animation .drawline-media,
+#drawline-animation .drawline-media img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+#drawline-animation .drawline-media img {
+    object-fit: cover;
+    object-position: 50% 50%;   /* JS reads this, keep it in % */
+}
+
+/* Callout box ------------------------------------------------------------ */
+#drawline-animation .drawline-callout {
+    position: absolute;
+    z-index: 2;
+    left: 8%;          /* 115 / 1440 */
+    top: 29.7%;        /* 174 / 585  */
+    width: 31.1%;      /* 448 / 1440 */
+    min-height: 26.3%; /* 154 / 585  */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 24px;
+    border: 2px solid #fff;
+    border-radius: 8px;
+    background: rgba(40, 30, 25, 0.35);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+#drawline-animation .drawline-callout-text {
+    margin: 0;
+    color: #fff;
+    text-align: center;
+}
+
+/* Line ------------------------------------------------------------------- */
+/* JS sets left/top/width/height to the line's own box */
+#drawline-animation .drawline-line {
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+
+#drawline-animation .drawline-line svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+#drawline-animation .drawline-line path {
+    fill: none;
+    stroke: var(--dla-line-color);
+    stroke-width: var(--dla-line-width);
+    stroke-linecap: round;
+}
+
+/* Mobile ----------------------------------------------------------------- */
+@media (max-width: 767.98px) {
+    #drawline-animation {
+        aspect-ratio: 375 / 478;   /* mobile frame */
+    }
+
+    #drawline-animation .drawline-callout {
+        left: 3.5%;        /* 13 / 375  */
+        top: 3.3%;         /* 16 / 478  */
+        width: 94.4%;      /* 354 / 375 */
+        min-height: 23.6%; /* 113 / 478 */
+        padding: 12px 16px;
+    }
+}
+
+/* ==========================================================================
+   Animation states (classes added by JS only, so without JS or with
+   reduced motion everything is simply shown in its final state)
+   ========================================================================== */
+
+/* State 0 */
+#drawline-animation.dla-animate .drawline-callout {
+    opacity: 0;
+    transform: translateY(-42px);
+    transition:
+        opacity var(--dla-box-duration) var(--dla-box-ease),
+        transform var(--dla-box-duration) var(--dla-box-ease);
+}
+
+#drawline-animation.dla-animate .drawline-callout-text {
+    opacity: 0;
+    transform: translateY(-8px);
+    transition:
+        opacity var(--dla-box-duration) var(--dla-box-ease),
+        transform var(--dla-box-duration) var(--dla-box-ease);
+}
+
+/* Line reveals from the box towards the pill:
+   desktop left -> right, mobile top -> bottom */
+#drawline-animation.dla-animate .drawline-line {
+    -webkit-clip-path: inset(0 100% 0 0);
+    clip-path: inset(0 100% 0 0);
+    transition:
+        -webkit-clip-path var(--dla-line-duration) var(--dla-line-ease),
+        clip-path var(--dla-line-duration) var(--dla-line-ease);
+}
+
+#drawline-animation.dla-animate.dla-vertical .drawline-line {
+    -webkit-clip-path: inset(0 0 100% 0);
+    clip-path: inset(0 0 100% 0);
+}
+
+#drawline-animation.dla-no-transition .drawline-callout,
+#drawline-animation.dla-no-transition .drawline-callout-text,
+#drawline-animation.dla-no-transition .drawline-line {
+    transition: none !important;
+}
+
+/* State 1: copy & card fade in */
+#drawline-animation.dla-animate.is-visible .drawline-callout,
+#drawline-animation.dla-animate.is-visible .drawline-callout-text {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* State 2: line draw (state 3 = stays drawn) */
+#drawline-animation.dla-animate.is-drawn .drawline-line,
+#drawline-animation.dla-animate.dla-vertical.is-drawn .drawline-line {
+    -webkit-clip-path: inset(0);
+    clip-path: inset(0);
+}

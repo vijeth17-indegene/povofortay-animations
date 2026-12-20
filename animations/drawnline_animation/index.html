@@ -5,16 +5,43 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Drawline Animation</title>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    
+
     <script src="../../js/bootstrap.bundle.min.js"></script>
     <link rel="stylesheet" href="../../css/bootstrap.min.css">
     <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="drawline.css">
 </head>
 <body>
-    <section id="drawline-animation">
-        
+
+    <section style="height: 1000px;"></section>
+    <!--
+        data-pill-desktop / data-pill-mobile = where the line ends, as
+        "x,y" fractions of the image (0-1). Measured from the Figma frames.
+    -->
+    <section id="drawline-animation"
+             data-pill-desktop="0.663,0.458"
+             data-pill-mobile="0.453,0.628">
+
+        <picture class="drawline-media">
+            <source media="(max-width: 767.98px)" srcset="images/1.0_Taking_Povo_Different_Approach_Mobile.webp">
+            <img src="images/1.0_Taking_Povo_Different_Approach_Desktop.webp"
+                 alt="A woman holding a POVOFORTAY pill in the palm of her hand">
+        </picture>
+
+        <div class="drawline-callout">
+            <p class="drawline-callout-text"><strong>POVOFORTAY</strong> is a different approach</p>
+        </div>
+
+        <div class="drawline-line" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" focusable="false">
+                <path d=""></path>
+            </svg>
+        </div>
     </section>
 
+    <section style="height: 1000px;"></section>
+
+    
     <script src="../../js/animations/drawline-animation.js"></script>
 </body>
 </html>
