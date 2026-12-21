@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ascending Number Animation</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script src="../../js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="../../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="asc.css">
+</head>
+<body>
+
+    <section style="height: 1000px;"></section>
+    <!--
+        Each .asc-row animates on its own when it scrolls into view.
+        data-start / data-end on .asc-count = the number the counter climbs from / to.
+        The HTML holds the final number, so it still reads right without JS.
+    -->
+    <section id="ascending-number-module">
+        <div class="container">
+
+            <div class="asc-row">
+                <div class="asc-visual" aria-hidden="true">
+                    <img class="asc-arrow" src="images/arrow-animation.svg" alt="">
+                    <span class="asc-number"><span class="asc-count" data-start="25" data-end="50">50</span><span class="asc-percent">%</span></span>
+                </div>
+                <div class="asc-copy">
+                    <p class="asc-tag">In 2 studies at 12 weeks</p>
+                    <h3 class="asc-title">
+                        <span class="asc-title-lead">Many taking POVOFORTAY had at least a</span>
+                        <span class="asc-title-main">50% reduction in symptoms*</span>
+                    </h3>
+                    <ul class="asc-list">
+                        <li><strong>~41%</strong> of people taking <strong class="brand">POVOFORTAY</strong> 45&nbsp;mg</li>
+                        <li><strong>~42%</strong> of people taking <strong class="brand">POVOFORTAY</strong> 75&nbsp;mg</li>
+                        <li><strong>~30%</strong> of people taking placebo</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="asc-row">
+                <div class="asc-visual" aria-hidden="true">
+                    <img class="asc-arrow" src="images/arrow-animation.svg" alt="">
+                    <span class="asc-number"><span class="asc-count" data-start="36" data-end="75">75</span><span class="asc-percent">%</span></span>
+                </div>
+                <div class="asc-copy">
+                    <p class="asc-tag">In 1 of 2 studies at 12 weeks</p>
+                    <h3 class="asc-title">
+                        <span class="asc-title-lead">Some even saw at least a</span>
+                        <span class="asc-title-main">75% reduction in symptoms*</span>
+                    </h3>
+                    <ul class="asc-list">
+                        <li><strong>25%</strong> of people taking <strong class="brand">POVOFORTAY</strong> 45&nbsp;mg</li>
+                        <li><strong>28%</strong> of people taking <strong class="brand">POVOFORTAY</strong> 75&nbsp;mg</li>
+                        <li><strong>13%</strong> of people taking placebo</li>
+                    </ul>
+                    <p class="asc-note">Results differed across the 2 studies. In one, POVOFORTAY worked better than placebo for HS symptoms. In the other study, results were not strong enough to confirm this benefit.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <script src="../../js/animations/ascending-number-animation.js"></script>
+</body>
+</html>

@@ -1,3 +1,4 @@
+@import 'animations/_ascending-number-animation.css';
 @font-face {
   font-family: "Alexandria";
   src: url("../fonts/Alexandria/Alexandria-Regular.ttf") format("truetype");

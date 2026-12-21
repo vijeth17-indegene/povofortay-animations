@@ -1,0 +1,262 @@
+/* ==========================================================================
+   Ascending number module (#ascending-number-module)
+   Everything is scoped to the section id.
+   ========================================================================== */
+
+#ascending-number-module {
+    --asc-purple: #4D00B2;
+    --asc-blue: #0A67AE;
+    --asc-dot: #007AAE;
+    --asc-tag-bg: #C3F8FD;
+    --asc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    background: linear-gradient(180deg, #ECF4F9 0%, #FFFFFF 45%);
+    padding: 96px 0;
+}
+
+#ascending-number-module .asc-row {
+    display: grid;
+    grid-template-columns: 307px minmax(0, 1fr);
+    align-items: start;
+    max-width: 920px;
+    margin: 0 auto;
+}
+
+#ascending-number-module .asc-row + .asc-row {
+    margin-top: 160px;
+}
+
+/* ---------- Arrow + number ---------- */
+
+#ascending-number-module .asc-visual {
+    position: relative;
+    width: 148px;
+    margin-top: 22px;
+}
+
+/* Arrow SVG as delivered: gradient fill, no border */
+#ascending-number-module .asc-arrow {
+    display: block;
+    width: 148px;
+    height: auto;
+}
+
+#ascending-number-module .asc-number {
+    position: absolute;
+    top: 6px;
+    left: 70px;
+    display: flex;
+    align-items: flex-start;
+    font-family: "Alexandria", sans-serif;
+    font-weight: 900;
+    font-size: 112px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--asc-purple);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+#ascending-number-module .asc-percent {
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 1;
+    margin-top: 12px;
+    margin-left: 2px;
+}
+
+/* ---------- Copy ---------- */
+
+#ascending-number-module .asc-copy > *:last-child {
+    margin-bottom: 0;
+}
+
+#ascending-number-module .asc-tag {
+    display: inline-block;
+    margin: 0 0 32px;
+    padding: 12px 16px;
+    border-radius: 6px 20px 20px 6px;
+    background: var(--asc-tag-bg);
+    font-family: "Alexandria", sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 28px;
+    color: var(--asc-purple);
+}
+
+#ascending-number-module .asc-title {
+    margin: 0 0 28px;
+    font-family: "Alexandria", sans-serif;
+    font-weight: 800;
+    color: var(--asc-purple);
+}
+
+/* Purple -> blue gradient across the headline text */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    #ascending-number-module .asc-title-lead,
+    #ascending-number-module .asc-title-main {
+        background: linear-gradient(90deg, var(--asc-purple) 0%, var(--asc-blue) 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+    }
+}
+
+#ascending-number-module .asc-title-lead,
+#ascending-number-module .asc-title-main {
+    display: table; /* shrink to text width so the gradient spans each line */
+}
+
+#ascending-number-module .asc-title-lead {
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 32px;
+    margin-bottom: 4px;
+}
+
+#ascending-number-module .asc-title-main {
+    font-weight: 800;
+    font-size: 36px;
+    line-height: 44px;
+}
+
+#ascending-number-module .asc-list {
+    margin: 0 0 24px;
+    padding: 0;
+    list-style: none;
+}
+
+#ascending-number-module .asc-list li {
+    position: relative;
+    padding-left: 16px;
+    font-family: "Inter", sans-serif;
+    font-size: 18px;
+    line-height: 24px;
+    color: #000000;
+}
+
+#ascending-number-module .asc-list li + li {
+    margin-top: 12px;
+}
+
+#ascending-number-module .asc-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--asc-dot);
+}
+
+#ascending-number-module .asc-list strong {
+    font-weight: 700;
+}
+
+#ascending-number-module .asc-list strong.brand {
+    color: var(--asc-purple);
+}
+
+#ascending-number-module .asc-note {
+    font-size: 16px;
+    line-height: 22px;
+    max-width: 610px;
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 767.98px) {
+    #ascending-number-module {
+        padding: 24px 0 64px;
+    }
+
+    #ascending-number-module .asc-row {
+        display: block;
+    }
+
+    #ascending-number-module .asc-row + .asc-row {
+        margin-top: 64px;
+    }
+
+    #ascending-number-module .asc-visual {
+        width: 181px; /* arrow + the part of the number that sticks out */
+        margin: 0 auto 40px;
+    }
+
+    #ascending-number-module .asc-number {
+        top: 30px;
+        left: 47px;
+        font-size: 84px;
+    }
+
+    #ascending-number-module .asc-percent {
+        font-size: 36px;
+        margin-top: 9px;
+    }
+
+    #ascending-number-module .asc-tag {
+        display: block;
+        margin-bottom: 28px;
+        padding: 12px 16px;
+        font-size: 18px;
+        line-height: 26px;
+    }
+
+    #ascending-number-module .asc-title-lead {
+        font-size: 18px;
+        line-height: 24px;
+        margin-bottom: 8px;
+    }
+
+    #ascending-number-module .asc-title-main {
+        font-size: 28px;
+        line-height: 34px;
+    }
+
+    #ascending-number-module .asc-list li {
+        font-size: 16px;
+        line-height: 22px;
+    }
+
+    #ascending-number-module .asc-list li::before {
+        top: 8px;
+    }
+
+    #ascending-number-module .asc-list li + li {
+        margin-top: 20px;
+    }
+
+    #ascending-number-module .asc-note {
+        font-size: 14px;
+        line-height: 18px;
+    }
+}
+
+/* ---------- Animation states (only once JS has run) ---------- */
+
+/* State 0: copy hidden, 20px below its final position */
+#ascending-number-module.asc-animate .asc-copy {
+    opacity: 0;
+    transform: translateY(20px);
+    will-change: opacity, transform;
+}
+
+/* State 1: copy fades in and moves up (delay 90ms, 600ms) */
+#ascending-number-module.asc-animate .asc-row.is-in .asc-copy {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+        opacity 600ms var(--asc-ease) 90ms,
+        transform 600ms var(--asc-ease) 90ms;
+}
+
+/* Reduced motion: final numbers and copy straight away */
+@media (prefers-reduced-motion: reduce) {
+    #ascending-number-module.asc-animate .asc-copy {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ascending Number Animation</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script src="../../js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="../../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../../css/main.css">
+
+    <style>
+        /* ==================================================================
+           Results callout (#results-callout) - HTML + CSS only, no JS.
+           Everything is scoped to the section id.
+           ================================================================== */
+        #results-callout {
+            --rc-purple: #4D00B2;
+
+            position: relative;
+            display: flex;
+            align-items: center;
+            min-height: max(36.67vw, 440px); /* 1440 x 528 in Figma */
+            overflow: hidden;
+            background: #FFFFFF;
+        }
+
+        /* Photo fills the block; the left side of the image fades to white */
+        #results-callout .rc-media,
+        #results-callout .rc-media img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        #results-callout .rc-media img {
+            display: block;
+            object-fit: cover;
+            object-position: right center;
+        }
+
+        /* Blue/purple glow, bottom left */
+        #results-callout .rc-glow {
+            position: absolute;
+            /* left: -190px;
+            bottom: -px; */
+            width: 630px;
+            height: 630px;
+            pointer-events: none;
+        }
+
+        #results-callout .rc-content {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            padding: 64px 36px 64px clamp(36px, 9.72vw, 140px);
+        }
+
+        #results-callout .rc-content > * {
+            max-width: 600px;
+        }
+
+        #results-callout .rc-title {
+            margin: 0 0 24px;
+            font-family: "Alexandria", sans-serif;
+            font-weight: 800;
+            font-size: 36px;
+            line-height: 40px;
+            color: var(--rc-purple);
+        }
+
+        #results-callout .rc-title strong {
+            font-weight: inherit;
+        }
+
+        #results-callout .rc-text {
+            margin: 0;
+            font-family: "Alexandria", sans-serif;
+            font-weight: 400;
+            font-size: 22px;
+            line-height: 29px;
+            color: #000000;
+        }
+
+        #results-callout .rc-content > .rc-text {
+            max-width: 575px;
+        }
+
+        #results-callout .rc-text strong {
+            font-weight: 700;
+        }
+
+        /* "Cara, living with HS." label */
+        #results-callout .rc-caption {
+            position: absolute;
+            right: 46px;
+            bottom: 46px;
+            z-index: 1;
+            margin: 0;
+            padding: 5px 16px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.9);
+            font-family: "Inter", sans-serif;
+            font-size: 14px;
+            line-height: 22px;
+            color: #000000;
+        }
+
+        #results-callout .rc-caption-name {
+            font-family: "Winning Hand", "Kalam", cursive;
+            font-size: 20px;
+            color: var(--rc-purple);
+        }
+
+        /* 768 - 1199: keep the copy off the person */
+        @media (min-width: 768px) and (max-width: 1199.98px) {
+            #results-callout .rc-content > *,
+            #results-callout .rc-content > .rc-text {
+                max-width: 48%;
+            }
+
+            #results-callout .rc-title {
+                font-size: 30px;
+                line-height: 36px;
+            }
+
+            #results-callout .rc-text {
+                font-size: 18px;
+                line-height: 26px;
+            }
+        }
+
+        /* ---------- Mobile: photo on top, copy below it ---------- */
+        @media (max-width: 767.98px) {
+            #results-callout {
+                display: block;
+                min-height: 0;
+            }
+
+            /* Mobile image fades to white at the bottom, so it just sits at the top */
+            #results-callout .rc-media img {
+                height: auto;
+                object-fit: initial;
+            }
+
+            #results-callout .rc-glow {
+                left: -170px;
+                bottom: -200px;
+                width: 380px;
+                height: 380px;
+            }
+
+            #results-callout .rc-content {
+                padding: 76.8vw 24px 48px; /* copy starts at 288px on a 375px screen */
+            }
+
+            #results-callout .rc-content > *,
+            #results-callout .rc-content > .rc-text {
+                max-width: none;
+            }
+
+            #results-callout .rc-caption {
+                position: static;
+                display: inline-block;
+                margin: 0 0 24px -8px;
+                padding: 5px 16px;
+            }
+
+            #results-callout .rc-title {
+                margin-bottom: 20px;
+                font-size: 28px;
+                line-height: 32px;
+            }
+
+            #results-callout .rc-text {
+                font-size: 18px;
+                line-height: 26px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section id="results-callout">
+        <picture class="rc-media">
+            <source media="(max-width: 767.98px)" srcset="images/2.0_Povo_Results_Callout_Alt_Mobile.webp">
+            <img src="images/2.0_Povo_Results_Callout_Alt_Desktop.webp" alt="A woman on the beach playing with her dog">
+        </picture>
+
+        <img class="rc-glow" src="images/glow-graphic.svg" alt="" aria-hidden="true">
+
+        <div class="rc-content">
+            <p class="rc-caption rc-caption-mobile d-md-none"><span class="rc-caption-name">Cara</span>, living with HS.</p>
+            <h2 class="rc-title"><strong class="brand">POVOFORTAY</strong> was tested in the largest completed clinical trial program in HS to date.</h2>
+            <p class="rc-text">It measured whether people with moderate to severe HS achieved <strong>at least a 50% improvement in their symptoms.</strong>*</p>
+        </div>
+
+        <p class="rc-caption d-none d-md-block"><span class="rc-caption-name">Cara</span>, living with HS.</p>
+    </section>
+</body>
+</html>
