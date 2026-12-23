@@ -1,0 +1,210 @@
+/* ==========================================================================
+   Copay terms modal (#copay-terms-modal)
+   Bootstrap 5 modal with a custom scroll bar. Layout only; typography for
+   the title and body copy is left to the Figma styles.
+   ========================================================================== */
+
+#copay-terms-modal {
+    --ctm-width: 1200px;
+    --ctm-height: 662px;
+    --ctm-screen-gap: 24px;      /* smallest space between modal and screen edge */
+    --ctm-radius: 24px;
+    --ctm-pad-left: 36px;
+    --ctm-pad-right: 36px;       /* scroll bar to modal edge */
+    --ctm-pad-bottom: 24px;
+
+    /* Scroll bar */
+    --ctm-bar-width: 8px;
+    --ctm-bar-height: 194px;     /* short track, as in the design. Use 100% for full height */
+    --ctm-thumb-height: 58px;
+    --ctm-bar-gap: 24px;         /* text to scroll bar */
+    --ctm-track-color: #ECF4F9;
+    --ctm-thumb-color: #6424BC;
+}
+
+/* Box --------------------------------------------------------------------- */
+#copay-terms-modal .modal-dialog {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    width: auto;
+    max-width: calc(var(--ctm-width) + var(--ctm-screen-gap) * 2);
+    height: 100%;
+    margin: 0 auto;
+    padding: var(--ctm-screen-gap);
+}
+
+#copay-terms-modal .modal-content {
+    position: relative;
+    width: 100%;
+    height: var(--ctm-height);
+    max-height: 100%;
+    overflow: hidden;
+    border: 0;
+    border-radius: var(--ctm-radius);
+    background: #fff;
+}
+
+/* Header ------------------------------------------------------------------ */
+#copay-terms-modal .modal-header {
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: flex-start;
+    box-sizing: border-box;
+    min-height: 110px;
+    padding: 37px 108px 23px var(--ctm-pad-left);
+    border: 0;
+}
+
+#copay-terms-modal .modal-title {
+    margin: 0;
+}
+
+/* The button is the visible circle; the SVG is larger because of its shadow */
+#copay-terms-modal .ctm-close {
+    position: absolute;
+    top: 37px;
+    right: 38px;
+    width: 46px;
+    height: 46px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+#copay-terms-modal .ctm-close img {
+    position: absolute;
+    top: -5.5px;
+    left: -8.5px;
+    display: block;
+    width: 63px;
+    max-width: none;
+    height: 63px;
+}
+
+#copay-terms-modal .ctm-close:focus {
+    outline: none;
+}
+
+#copay-terms-modal .ctm-close:focus-visible {
+    outline: 2px dashed #4D00B2;
+    outline-offset: 2px;
+}
+
+/* Scrolling content -------------------------------------------------------- */
+#copay-terms-modal .modal-body {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+    margin: 0 var(--ctm-pad-right) var(--ctm-pad-bottom) var(--ctm-pad-left);
+    padding: 0;
+    overflow: visible;
+}
+
+#copay-terms-modal .ctm-scroll {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-right: calc(var(--ctm-bar-gap) + var(--ctm-bar-width));
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+
+    /* Hide the browser's own scroll bar; .ctm-track replaces it */
+    scrollbar-width: none;       /* Firefox, Chrome, Safari 18.2+ */
+    -ms-overflow-style: none;    /* old Edge */
+}
+
+#copay-terms-modal .ctm-scroll::-webkit-scrollbar {
+    display: none;               /* older Safari, iOS and Chrome */
+    width: 0;
+    height: 0;
+}
+
+#copay-terms-modal .ctm-scroll:focus {
+    outline: none;
+}
+
+#copay-terms-modal .ctm-scroll:focus-visible ~ .ctm-track .ctm-thumb {
+    outline: 2px dashed #4D00B2;
+    outline-offset: 2px;
+}
+
+#copay-terms-modal .ctm-content > :last-child {
+    margin-bottom: 0;
+}
+
+/* Custom scroll bar -------------------------------------------------------- */
+#copay-terms-modal .ctm-track {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: var(--ctm-bar-width);
+    height: var(--ctm-bar-height);
+    max-height: 100%;
+    border-radius: var(--ctm-bar-width);
+    background: var(--ctm-track-color);
+    cursor: pointer;
+    touch-action: none;          /* dragging the bar must not scroll the page */
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Invisible wider area so the thin bar is easy to grab with a finger */
+#copay-terms-modal .ctm-track::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -8px;
+    right: -16px;
+}
+
+#copay-terms-modal .ctm-thumb {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--ctm-thumb-height);
+    max-height: 60%;
+    border-radius: inherit;
+    background: var(--ctm-thumb-color);
+}
+
+/* Set by JS when the copy is short enough not to scroll */
+#copay-terms-modal .ctm-track.is-hidden {
+    visibility: hidden;
+}
+
+/* Mobile ------------------------------------------------------------------- */
+@media (max-width: 767.98px) {
+    #copay-terms-modal {
+        --ctm-height: 640px;
+        --ctm-pad-left: 16px;
+        --ctm-pad-right: 16px;
+        --ctm-pad-bottom: 0px;   /* copy runs to the bottom edge, as in the design */
+        --ctm-bar-gap: 8px;
+    }
+
+    #copay-terms-modal .modal-header {
+        align-items: flex-start;
+        min-height: 94px;
+        padding: 24px 72px 24px var(--ctm-pad-left);
+    }
+
+    #copay-terms-modal .ctm-close {
+        top: 26px;
+        right: 18px;
+    }
+
+    /* Space after the last line once scrolled to the end */
+    #copay-terms-modal .ctm-content {
+        padding-bottom: 24px;
+    }
+}

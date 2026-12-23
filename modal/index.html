@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Copay Terms Modal</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script src="../js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="modal.css">
+</head>
+<body>
+
+    <!-- Demo trigger: any link or button with these two data attributes opens the modal -->
+    <button type="button" data-bs-toggle="modal" data-bs-target="#copay-terms-modal">Open Terms and Conditions</button>
+
+    <!-- Modal -->
+    <div class="modal fade" id="copay-terms-modal" tabindex="-1" aria-labelledby="copay-terms-title" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h2>POVOFORTAY Copay Savings Program Terms and Conditions</h2>
+                    <div>
+                        <button type="button" class="ctm-close" data-bs-dismiss="modal" aria-label="Close">
+                            <img src="modal-close.svg" alt="">
+                        </button>
+                    </div>
+                    
+                </div>
+
+                <div class="modal-body">
+                    <!-- Scrolling content -->
+                    <div class="ctm-scroll" tabindex="0" role="region" aria-labelledby="copay-terms-title">
+                        <div class="ctm-content">
+                           <p>Eligible patients may pay as little as $0 every month. Monthly, annual and/or per claim maximum program benefits may apply and may vary from patient to patient, depending on the terms of a patient’s private or commercial prescription insurance plan. Patients should keep in mind that copayments, coinsurance and deductibles are all different types of out-of-pocket costs and they may still have out-of-pocket costs even if they use the POVOFORTAY copay savings program. Patients should refer to their prescription insurance plan documents if they have questions related to their total out-of-pocket costs for POVOFORTAY.</p>
+                           <p>Eligible patients must have commercial insurance that covers POVOFORTAY and a valid prescription for POVOFORTAY consistent with FDA-approved use. The copay savings program is not available to patients (1) receiving reimbursement under any state or federally funded prescription insurance program, including, but not limited to, Medicare, Medicaid, TRICARE, DoD, Veterans Affairs health care, a state prescription drug assistance program, or the Government Health Insurance Plan available in Puerto Rico (formerly known as “La Reforma de Salud”), (2) who are uninsured, paying cash for the prescription, or is covered by an Alternate Funding Program (AFP), (3) when the entire cost of the prescription drug is eligible to be reimbursed by their commercial insurance plan or any other health or pharmacy benefit program, (4) when insurer or health plan prohibits use of manufacturer copay cards. The value of the copay savings program is exclusively for the patient’s benefit and is intended to be credited in full toward your out-of-pocket obligations and maximums, including applicable co-payments, coinsurance, and deductibles. Patient enrollment in a copay adjustment program, such as a maximizer or accumulator program, may impact the value of this offer. Incyte will monitor program utilization data and reserves the right to vary or discontinue program benefits at any time if Incyte determines that patients are subject to a copay maximizer or copay accumulator program. Neither the patient, nor the patient’s guardian, pharmacist, or doctor may seek any third-party reimbursement for the value of the copay savings received under this offer, including any health insurance program or plan, flexible spending account, or health care savings account. The patient is responsible for reporting use of the copay savings card to any commercial insurer, health plan, or other third party that pays for or reimburses any part of the prescription filled using the copay savings card, as may be required. Individual out-of-pocket cost may vary based on the price at the pharmacy. Patient is responsible for all taxes. This copay savings card is not health insurance and cannot be combined with any other savings, free trial or similar offer for the specified prescription. Offer good only in the U.S. and Puerto Rico and is void where prohibited or otherwise restricted by law. No other purchase is necessary.</p>
+                           <p>By enrolling in the copay savings program, you agree that your personal information, including health and contact information (such as your address and phone number), may be shared among Incyte's authorized agents to support duplicate detection, and the creation and maintenance of a unique patient identifier for program administration purposes.</p>
+                           <p class="mb-0">Incyte reserves the right to rescind, revoke, or amend this offer at any time without notice.</p>
+                           <p class="">For questions or additional support, call IncyteCARES for POVOFORTAY at <a href="tel:1-833-444-2344" class="tel-link-primary">1-833-444-2344</a>.</p>
+                        </div>
+                    </div>
+
+                    <!-- Custom scroll bar -->
+                    <div class="ctm-track" aria-hidden="true">
+                        <div class="ctm-thumb"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="modal.js"></script>
+</body>
+</html>
