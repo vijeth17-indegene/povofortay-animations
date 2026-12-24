@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Background_GlowGraphic" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 288 288">
+  <!-- Generator: Adobe Illustrator 31.0.0, SVG Export Plug-In . SVG Version: 2.1.5 Build 84)  -->
+  <defs>
+    <style>
+      .st0 {
+        mask: url(#mask);
+      }
+
+      .st1 {
+        fill: url(#GG_Mask_Grad_RGB);
+      }
+
+      .st2 {
+        fill: url(#GG_Aqua_Grad_RGB);
+        opacity: .55;
+      }
+    </style>
+    <radialGradient id="GG_Mask_Grad_RGB" data-name="GG Mask Grad RGB" cx="144" cy="144" fx="144" fy="144" r="144" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".12" stop-color="#fafafa" stop-opacity=".98"/>
+      <stop offset=".25" stop-color="#eee" stop-opacity=".93"/>
+      <stop offset=".37" stop-color="#d9d9d9" stop-opacity=".85"/>
+      <stop offset=".5" stop-color="#bcbcbc" stop-opacity=".74"/>
+      <stop offset=".63" stop-color="#969696" stop-opacity=".59"/>
+      <stop offset=".76" stop-color="#696969" stop-opacity=".41"/>
+      <stop offset=".89" stop-color="#333" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="mask" x="0" y="0" width="288" height="288" maskUnits="userSpaceOnUse">
+      <circle class="st1" cx="144" cy="144" r="144"/>
+    </mask>
+    <linearGradient id="GG_Aqua_Grad_RGB" data-name="GG Aqua Grad RGB" x1="288" y1="144" x2="0" y2="144" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4d00b2"/>
+      <stop offset=".85" stop-color="#0ef"/>
+    </linearGradient>
+  </defs>
+  <g class="st0">
+    <circle class="st2" cx="144" cy="144" r="144"/>
+  </g>
+</svg>

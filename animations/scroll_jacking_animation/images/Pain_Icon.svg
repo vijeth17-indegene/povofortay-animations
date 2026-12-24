@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 500 500">
+  <!-- Generator: Adobe Illustrator 30.7.0, SVG Export Plug-In . SVG Version: 2.1.4 Build 114)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: url(#New_Gradient_Swatch_1);
+      }
+    </style>
+    <linearGradient id="New_Gradient_Swatch_1" data-name="New Gradient Swatch 1" x1="71.25" y1="250.5" x2="426.25" y2="250.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4d00b2"/>
+      <stop offset="1" stop-color="#009ee0"/>
+    </linearGradient>
+  </defs>
+  <path class="st0" d="M425.59,231.7c-1.77-5.4-6.81-9.04-12.49-9.04h-113.94l81.45-161.13c2.75-5.43,1.4-12.04-3.25-15.97s-11.39-4.16-16.29-.54l-159.63,117.62,15.74,21.07,115.06-84.78-66.2,130.95c-2.06,4.08-1.86,8.93.53,12.82s6.63,6.26,11.2,6.26h95.32l-207.83,153.14,66.2-130.95c2.06-4.08,1.86-8.93-.53-12.82s-6.63-6.26-11.2-6.26h-95.32l36.89-27.18-15.74-21.07-68.96,50.81c-4.57,3.37-6.46,9.29-4.69,14.69,1.77,5.4,6.81,9.04,12.49,9.04h113.94l-81.45,161.13c-2.75,5.43-1.4,12.04,3.25,15.97,2.44,2.07,5.46,3.11,8.49,3.11.25,0,.5-.01.76-.03h155.73v-26.3h-116.44l252.22-185.85c4.57-3.37,6.46-9.29,4.69-14.69Z"/>
+</svg>
