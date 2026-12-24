@@ -3,23 +3,49 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Copay Card</title>
+    <link rel="stylesheet" href="../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="copay.css">
 </head>
 <body>
     <div id="edit-download-card">
         <div id="edit-left-col">
-            <!-- here comes the copay card html -->
+
+            <!-- Copay card -->
+            <div class="copay-card">
+                <div class="cc-header">
+                    <img class="cc-logo" src="copay-povo.svg" alt="POVOFORTAY (povorcitinib) tablets">
+                    <p class="cc-offer">
+                        <span class="cc-offer-small">Eligible* patients may pay</span>
+                        <span class="cc-offer-large">AS LITTLE AS <span class="cc-price">$0</span></span>
+                    </p>
+                </div>
+
+                <div class="cc-body">
+                    <dl class="cc-details">
+                        <dt>BIN:</dt>
+                        <dd>021940</dd>
+                        <dt>MEMBER:</dt>
+                        <dd>[999999999]</dd>
+                        <dt>GROUP:</dt>
+                        <dd>99996876</dd>
+                        <dt>PCN:</dt>
+                        <dd>PYS</dd>
+                    </dl>
+                    <p class="cc-info">Please see Full Prescribing Information, including BOXED WARNING, and Medication Guide</p>
+                </div>
+
+                <div class="cc-footer">
+                    <p>Patients with questions, please call <a href="tel:18334442344">1.833.444.2344</a></p>
+                    <p>Pharmacy Processing Questions, please call: <a href="tel:18008007364">1.800.800.7364</a></p>
+                </div>
+            </div>
+
         </div>
         <div id="edit-right-col">
             <!-- No need to add the html here -->
         </div>
     </div>
-
-    <!-- As per design width of edit-download-card is 1060px
-    edit-right-col - 544px
-    gap between the divs is 28px
-    edit-left-col - 488px -->
-
-
 </body>
 </html>

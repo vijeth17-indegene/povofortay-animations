@@ -1,0 +1,230 @@
+/* ==========================================================================
+   Copay card (#edit-download-card)
+   ========================================================================== */
+
+/* main.css has Inter up to Bold; the card also needs Extra Bold (800) */
+@font-face {
+    font-family: "Inter";
+    src: url("../fonts/Inter/Inter_18pt-ExtraBold.ttf") format("truetype");
+    font-weight: 800;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Open Sans is not in the site yet */
+@font-face {
+    font-family: "Open Sans";
+    src: url("../fonts/OpenSans/OpenSans-400.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Open Sans";
+    src: url("../fonts/OpenSans/OpenSans-500.woff2") format("woff2");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Open Sans";
+    src: url("../fonts/OpenSans/OpenSans-600.woff2") format("woff2");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Open Sans";
+    src: url("../fonts/OpenSans/OpenSans-700.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Two columns -------------------------------------------------------------- */
+#edit-download-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 28px;
+    max-width: 1060px;
+}
+
+/* 488 and 544 are the column widths; below 1060px both shrink in proportion */
+#edit-download-card #edit-left-col {
+    flex: 488 1 0;
+    min-width: 0;
+}
+
+#edit-download-card #edit-right-col {
+    flex: 544 1 0;
+    min-width: 0;
+}
+
+/* Card --------------------------------------------------------------------- */
+/* The specs PDF draws the card 400px wide. Every size below is the PDF value
+   times --cc-px, so the card scales as one piece with its column. */
+#edit-download-card .copay-card {
+    container-type: inline-size;
+    width: 100%;
+    max-width: 488px;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+    color: #000;
+}
+
+#edit-download-card .copay-card > * {
+    --cc-px: 1px;                /* browsers without container units */
+}
+
+@supports (width: 1cqw) {
+    #edit-download-card .copay-card > * {
+        --cc-px: 0.25cqw;        /* 1/400 of the card width */
+    }
+}
+
+#edit-download-card .copay-card p,
+#edit-download-card .copay-card dl,
+#edit-download-card .copay-card dt,
+#edit-download-card .copay-card dd {
+    margin: 0;
+    padding: 0;
+    color: inherit;
+}
+
+#edit-download-card .copay-card .cc-offer {
+    color: #452F92;
+}
+
+/* Also covers phone links that iOS adds by itself */
+#edit-download-card .copay-card a {
+    color: inherit;
+    font: inherit;
+    text-decoration: none;
+}
+
+/* Header */
+#edit-download-card .cc-header {
+    position: relative;
+    height: calc(84.8 * var(--cc-px));
+    background: #452F92 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 84.8' preserveAspectRatio='none'%3E%3Cpath fill='%232EC3E7' d='M231.27 0H400V84.8H136.3C169.82 58.65 201.55 30.32 231.27 0Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+}
+
+#edit-download-card .cc-logo {
+    position: absolute;
+    top: calc(25 * var(--cc-px));
+    left: calc(24 * var(--cc-px));
+    display: block;
+    width: calc(148 * var(--cc-px));
+    max-width: none;
+    height: auto;
+}
+
+#edit-download-card .cc-offer {
+    position: absolute;
+    top: calc(21.5 * var(--cc-px));
+    right: calc(24 * var(--cc-px));
+    font-family: "Inter", sans-serif;
+    font-weight: 800;
+    text-align: right;
+    white-space: nowrap;
+}
+
+#edit-download-card .cc-offer-small,
+#edit-download-card .cc-offer-large {
+    display: block;
+}
+
+#edit-download-card .cc-offer-small {
+    font-size: calc(12 * var(--cc-px));
+    line-height: calc(18 * var(--cc-px));
+}
+
+#edit-download-card .cc-offer-large {
+    margin-top: calc(2 * var(--cc-px));
+    font-size: calc(21 * var(--cc-px));
+    line-height: calc(23 * var(--cc-px));
+}
+
+#edit-download-card .cc-price {
+    font-size: calc(27 * var(--cc-px));
+    line-height: 0;              /* larger text must not push the line down */
+}
+
+/* Details */
+#edit-download-card .cc-body {
+    display: flex;
+    box-sizing: border-box;
+    min-height: calc(123.2 * var(--cc-px));
+    padding: calc(18.2 * var(--cc-px)) calc(24 * var(--cc-px));
+    font-family: "Open Sans", sans-serif;
+}
+
+#edit-download-card .cc-details {
+    display: grid;
+    flex: none;
+    grid-template-columns: calc(88 * var(--cc-px)) calc(117 * var(--cc-px));
+    align-content: start;
+    font-size: calc(14 * var(--cc-px));
+    line-height: calc(19 * var(--cc-px));
+}
+
+#edit-download-card .cc-details dt {
+    font-weight: 600;
+}
+
+#edit-download-card .cc-details dd {
+    font-weight: 400;
+}
+
+#edit-download-card .cc-info {
+    flex: none;
+    width: calc(140 * var(--cc-px));
+    font-family: inherit;
+    font-size: calc(11 * var(--cc-px));
+    font-weight: 400;
+    line-height: calc(15 * var(--cc-px));
+}
+
+/* Footer */
+#edit-download-card .cc-footer {
+    box-sizing: border-box;
+    height: calc(42 * var(--cc-px));
+    padding-top: calc(6.3 * var(--cc-px));
+    background: #452F92;
+    color: #fff;
+    text-align: center;
+}
+
+#edit-download-card .cc-footer p {
+    font-family: "Open Sans", sans-serif;
+    font-size: calc(10 * var(--cc-px));
+    font-weight: 500;
+    line-height: calc(12 * var(--cc-px));
+    white-space: nowrap;
+}
+
+#edit-download-card .copay-card .cc-footer p + p {
+    margin-top: calc(4 * var(--cc-px));
+}
+
+#edit-download-card .copay-card .cc-footer a {
+    font-weight: 700;
+}
+
+/* Tablet and mobile: one column --------------------------------------------- */
+@media (max-width: 991.98px) {
+    #edit-download-card {
+        flex-direction: column;
+    }
+
+    #edit-download-card #edit-left-col,
+    #edit-download-card #edit-right-col {
+        flex: none;
+        width: 100%;
+    }
+}
