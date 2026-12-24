@@ -1,0 +1,237 @@
+/* ==========================================================================
+   Scroll jacking module: #results-scrolljacking
+   Layout only. Font styles for h3, p and ul li are left to main.css.
+   CSS only, no script: from 992px up the photo sticks to the top of the
+   screen while the copy scrolls over it as part of the normal page. When the
+   copy comes to its end, the photo scrolls up with it.
+   A parent with overflow hidden/auto stops position: sticky from working.
+   ========================================================================== */
+#results-scrolljacking {
+  --sj-top: 0px;          /* height of a sticky site header, if there is one */
+  --sj-pad-top: 96px;     /* section top -> copy */
+  --sj-pad-bottom: 96px;
+  --sj-block-gap: 96px;   /* between the two copy blocks */
+  --sj-copy-width: 590px;
+  --sj-icon-size: 84px;
+  position: relative;
+  background: #FFFFFF;
+}
+#results-scrolljacking .sj-stage {
+  position: relative;
+}
+#results-scrolljacking .sj-sticky {
+  position: relative;
+  overflow: hidden;
+}
+
+/* ---------- Photo, caption, glow ---------- */
+#results-scrolljacking .sj-photo {
+  vertical-align: top;
+  width: 100%;
+  height: auto;
+}
+#results-scrolljacking .sj-caption {
+  position: absolute;
+  z-index: 2;
+  right: 46px;
+  bottom: 40px;
+  margin: 0;
+  padding: 6px 16px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.85);
+}
+#results-scrolljacking .sj-stage::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  bottom: 0;
+  width: 333px;
+  height: 232px;
+  /* POVO_GlowGraphic SVG, embedded so it needs no file path */
+  background: url("data:image/svg+xml,%3Csvg id='Background_GlowGraphic' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' version='1.1' viewBox='0 0 288 288'%3E%3Cdefs%3E%3Cstyle%3E .st0 %7B mask: url(%23mask); %7D .st1 %7B fill: url(%23GG_Mask_Grad_RGB); %7D .st2 %7B fill: url(%23GG_Aqua_Grad_RGB); opacity: .55; %7D %3C/style%3E%3CradialGradient id='GG_Mask_Grad_RGB' data-name='GG Mask Grad RGB' cx='144' cy='144' fx='144' fy='144' r='144' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='.12' stop-color='%23fafafa' stop-opacity='.98'/%3E%3Cstop offset='.25' stop-color='%23eee' stop-opacity='.93'/%3E%3Cstop offset='.37' stop-color='%23d9d9d9' stop-opacity='.85'/%3E%3Cstop offset='.5' stop-color='%23bcbcbc' stop-opacity='.74'/%3E%3Cstop offset='.63' stop-color='%23969696' stop-opacity='.59'/%3E%3Cstop offset='.76' stop-color='%23696969' stop-opacity='.41'/%3E%3Cstop offset='.89' stop-color='%23333' stop-opacity='.2'/%3E%3Cstop offset='1' stop-color='%23000' stop-opacity='0'/%3E%3C/radialGradient%3E%3Cmask id='mask' x='0' y='0' width='288' height='288' maskUnits='userSpaceOnUse'%3E%3Ccircle class='st1' cx='144' cy='144' r='144'/%3E%3C/mask%3E%3ClinearGradient id='GG_Aqua_Grad_RGB' data-name='GG Aqua Grad RGB' x1='288' y1='144' x2='0' y2='144' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%234d00b2'/%3E%3Cstop offset='.85' stop-color='%230ef'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg class='st0'%3E%3Ccircle class='st2' cx='144' cy='144' r='144'/%3E%3C/g%3E%3C/svg%3E") no-repeat -300px 0 / 600px 600px;
+  pointer-events: none;
+}
+
+/* ---------- Copy ---------- */
+#results-scrolljacking .container {
+  position: relative;
+  z-index: 1;
+  padding-top: var(--sj-pad-top);
+  padding-bottom: var(--sj-pad-bottom);
+}
+#results-scrolljacking .sj-window {
+  max-width: var(--sj-copy-width);
+}
+#results-scrolljacking .sj-block + .sj-block {
+  margin-top: var(--sj-block-gap);
+}
+#results-scrolljacking .sj-block p,
+#results-scrolljacking .sj-block h3 {
+  margin: 0;
+}
+#results-scrolljacking .sj-block .sj-tag {
+  width: fit-content;
+  padding: 14px 16px;
+  border-radius: 24px 8px 24px 8px;
+  background: #C0FCFF;
+}
+#results-scrolljacking .sj-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 16px 0;
+}
+#results-scrolljacking .sj-icon {
+  flex: none;
+  width: var(--sj-icon-size);
+  height: var(--sj-icon-size);
+}
+#results-scrolljacking .sj-stat {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 80px;
+  padding: 16px 24px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, rgba(77, 0, 178, 0.15) 0%, rgba(0, 238, 255, 0.15) 100%);
+}
+#results-scrolljacking .sj-stat-lead,
+#results-scrolljacking .sj-stat-number {
+  flex: none;
+}
+#results-scrolljacking .sj-stat-narrow .sj-stat-lead {
+  width: min-content;      /* "More" above "than" */
+  text-align: right;
+}
+#results-scrolljacking .sj-list {
+  list-style: none;
+  margin: 24px 0;
+  padding: 0;
+}
+#results-scrolljacking .sj-list li {
+  position: relative;
+  margin: 0 0 12px;
+  padding: 0 0 0 16px;
+}
+#results-scrolljacking .sj-list li:last-child {
+  margin-bottom: 0;
+}
+#results-scrolljacking .sj-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  top: calc(0.5lh - 4px);  /* middle of the first line */
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #007CB0;
+}
+#results-scrolljacking .sj-block .sj-definition {
+  margin-bottom: 8px;
+}
+
+@media (min-width: 1200px) {
+  #results-scrolljacking .container {
+    max-width: 1160px !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+}
+/* Exactly 992px: some browsers still match the theme's 991.99px rule */
+@media (min-width: 992px) {
+  #results-scrolljacking .desktop-img {
+    display: block;
+  }
+  #results-scrolljacking .mobile-img {
+    display: none;
+  }
+}
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  #results-scrolljacking {
+    --sj-copy-width: 52vw;
+  }
+}
+
+/* ---------- Sticky photo (992px and up) ---------- */
+@media (min-width: 992px) {
+  #results-scrolljacking {
+    --sj-pad-bottom: 80px;
+    /* Taller than the screen, so the bottom of the photo comes into view as the
+       copy ends. Smaller = the photo stays pinned longer. */
+    --sj-photo-height: 130vh;
+    /* The photo stays pinned for at least this much scrolling */
+    --sj-pin: 300px;
+  }
+  #results-scrolljacking .sj-media {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+  }
+  #results-scrolljacking .sj-sticky {
+    position: -webkit-sticky;
+    position: sticky;
+    top: var(--sj-top);
+    height: min(100%, max(100vh, min(var(--sj-photo-height), 100% - var(--sj-pin))));
+  }
+  /* Whole photo, right side, down to its real bottom edge. Its left side fades
+     to white, so it runs into the background */
+  #results-scrolljacking .sj-photo {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: auto;
+    max-width: none;
+    height: 100%;
+  }
+}
+
+/* ---------- Mobile and tablet: static ---------- */
+@media (max-width: 991.98px) {
+  #results-scrolljacking {
+    --sj-pad-top: 0px;
+    --sj-pad-bottom: 36px;
+    --sj-block-gap: 64px;
+    --sj-copy-width: none;
+    --sj-icon-size: 56px;
+  }
+  #results-scrolljacking .container {
+    margin-top: -41.7vw;   /* copy starts over the faded end of the photo */
+  }
+  #results-scrolljacking .sj-caption {
+    top: 75.5vw;
+    right: auto;
+    bottom: auto;
+    left: 16px;
+  }
+  #results-scrolljacking .sj-stage::after {
+    width: 167px;
+    height: 116px;
+    background-position: -150px 0;
+    background-size: 300px 300px;
+  }
+  #results-scrolljacking .sj-heading {
+    gap: 8px;
+  }
+  #results-scrolljacking .sj-stat {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 16px;
+    padding: 16px 24px;
+  }
+  #results-scrolljacking .sj-stat-narrow .sj-stat-lead {
+    width: auto;
+  }
+  #results-scrolljacking .sj-stat-text {
+    flex: 0 0 100%;
+  }
+  #results-scrolljacking .sj-list {
+    margin: 32px 0 24px;
+  }
+  #results-scrolljacking .sj-list li {
+    margin-bottom: 20px;
+  }
+}

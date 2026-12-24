@@ -3,16 +3,80 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Scroll Jacking Animation</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../../js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="../../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="scroll-jacking.css">
 </head>
 <body>
-    <section id="results-scrolljacking"></section>
 
-    <!-- 1) Animation is only for desktop 
-    2) Let's use Glowgraphic image at bottom left corner as background image
-    3) height and width is 232px and 333px in desktop 
+    <!-- Test spacer only, do not copy -->
+    <section style="height: 1000px;"></section>
 
-    4) linear gradient below skin pain relief block 
-        background: linear-gradient(90deg, rgba(77, 0, 178, 0.15) 0%, rgba(0, 238, 255, 0.15) 100%) -->
+    <section id="results-scrolljacking">
+        <div class="sj-stage">
+            <div class="sj-media">
+                <div class="sj-sticky">
+                    <img class="sj-photo desktop-img" src="images/2.0_Povo_Results_Studies_Desktop.webp" alt="Cara on the beach with a dog">
+                    <img class="sj-photo mobile-img" src="images/2.0_Povo_Results_Studies_Mobile.webp" alt="Cara on the beach with a dog">
+                    <p class="sj-caption"><strong>Cara</strong>, living with HS.</p>
+                </div>
+            </div>
+
+            <div class="container">
+                <div class="sj-window">
+                    <div class="sj-copy">
+
+                        <div class="sj-block">
+                            <p class="sj-tag">In 1 of 2 studies at 12 weeks</p>
+                            <div class="sj-heading">
+                                <img class="sj-icon" src="images/Pain_Icon.svg" alt="">
+                                <h3>Skin pain relief</h3>
+                            </div>
+                            <div class="sj-stat sj-stat-narrow">
+                                <p class="sj-stat-lead">More than</p>
+                                <p class="sj-stat-number">2x</p>
+                                <p class="sj-stat-text">as many adults taking <strong class="brand">POVOFORTAY</strong> felt meaningful skin pain relief versus placebo</p>
+                            </div>
+                            <ul class="sj-list">
+                                <li><strong>29%</strong> of people taking <strong class="brand">POVOFORTAY</strong> 45&nbsp;mg</li>
+                                <li><strong>22%</strong> of people taking <strong class="brand">POVOFORTAY</strong> 75&nbsp;mg</li>
+                                <li><strong>9%</strong> of people taking placebo</li>
+                            </ul>
+                            <p class="sj-definition">Meaningful skin pain relief was defined as at least 3-point reduction on a 0–10 skin pain scale among adults with a baseline pain score of at least 3.</p>
+                            <p class="sj-note">Results differed across the 2 studies. In one, POVOFORTAY worked better than placebo for skin pain. In the other study, results were not strong enough to confirm this benefit.</p>
+                        </div>
+
+                        <div class="sj-block">
+                            <p class="sj-tag">In 1 of 2 studies at 12 weeks</p>
+                            <div class="sj-heading">
+                                <img class="sj-icon" src="images/Flare_Icon.svg" alt="">
+                                <h3>Flare free</h3>
+                            </div>
+                            <div class="sj-stat">
+                                <p class="sj-stat-lead">More than</p>
+                                <p class="sj-stat-number">75%</p>
+                                <p class="sj-stat-text">of adults taking <strong class="brand">POVOFORTAY</strong> stayed flare free</p>
+                            </div>
+                            <ul class="sj-list">
+                                <li><strong>78%</strong> of people taking <strong class="brand">POVOFORTAY</strong> 45&nbsp;mg</li>
+                                <li><strong>79%</strong> of people taking <strong class="brand">POVOFORTAY</strong> 75&nbsp;mg</li>
+                                <li><strong>67%</strong> of people taking placebo</li>
+                            </ul>
+                            <p class="sj-definition">A flare was defined as at least a 25% increase in the number of HS nodules and abscesses, with at least 2 additional nodules or abscesses compared with the start of the study.</p>
+                            <p class="sj-note">Results differed across the 2 studies. In one, POVOFORTAY worked better than placebo for flares. In the other study, results were not strong enough to confirm this benefit.</p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Test spacer only, do not copy -->
+    <section style="height: 1400px; background: #ECF4F9;"></section>
+
 </body>
 </html>
